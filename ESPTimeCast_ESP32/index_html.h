@@ -1494,6 +1494,42 @@ const char index_html[] PROGMEM = R"rawliteral(
             Show Password
           </label>
         </div>
+        <div id="c6Antenna" hidden>
+          <label class="toggle-row-lg">
+            <span class="label-text">External Antenna:</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="c6ExternalAntenna">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+        </div>
+        <script>
+          (() => {
+            const box = document.getElementById("c6ExternalAntenna");
+            // Only XIAO ESP32-C6 builds answer this; elsewhere the row stays hidden.
+            fetch("/c6_antenna")
+              .then((r) => r.json())
+              .then((d) => {
+                if (typeof d.external !== "boolean") return;
+                box.checked = d.external;
+                document.getElementById("c6Antenna").hidden = false;
+              })
+              .catch(() => {});
+            box.addEventListener("change", () => {
+              const on = box.checked;
+              if (on && !confirm("Is an external antenna connected? Without it Wi-Fi may drop.")) {
+                box.checked = false;
+                return;
+              }
+              fetch("/c6_antenna", { method: "POST", body: new URLSearchParams({ external: on ? "1" : "0" }) })
+                .then((r) => { if (!r.ok) throw new Error(); })
+                .catch(() => {
+                  box.checked = !on;
+                  alert("Antenna switch failed.");
+                });
+            });
+          })();
+        </script>
       </div>
 
       <div id="move-time-language">

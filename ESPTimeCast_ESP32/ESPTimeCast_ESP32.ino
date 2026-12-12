@@ -36,6 +36,7 @@ See LICENSE.txt for full terms.
 #include "esp_partition.h"
 #include "nvs_flash.h"
 #include "alarm.h"
+#include "c6_antenna.h"
 #if defined(ESP32) && defined(WIFI_TX_POWER_CAP)
 #include "esp_wifi.h"
 #endif
@@ -5988,6 +5989,7 @@ void setup() {
     setupMDNS();
   });
 #endif
+  c6AntennaBegin();
   connectWiFi();
   if (isAPMode) {
     Serial.println(F("[SETUP] WiFi connection failed. Device is in AP Mode."));
@@ -6001,6 +6003,7 @@ void setup() {
     setupMDNS();
   }
 #endif
+  c6AntennaRoutes(server, isAPMode);
   setupWebServer();
   setupTime();
   Serial.println(F("[SETUP] Webserver setup complete"));
