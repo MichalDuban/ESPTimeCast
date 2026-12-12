@@ -58,6 +58,12 @@ See LICENSE.txt for full terms.
 #define L_CS 10
 #define L_DATA 6
 
+#elif defined(CONFIG_IDF_TARGET_ESP32C6)
+// XIAO ESP32-C6: D10 / D9 / D8 sit right after 5V, GND, 3V3 on the same header side
+#define L_CLK 19   // D8
+#define L_CS 20    // D9
+#define L_DATA 18  // D10
+
 #elif defined(ESP32)
 #define L_CLK 18
 #define L_CS 23
